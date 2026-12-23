@@ -1,0 +1,57 @@
+'Frontier85.Solution.crown_p01_kneser_finite_abelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier85.Solution.crown_p01_cauchy_davenport_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier85.Solution.crown_p01_freiman_three_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier85.Solution.crown_p02_karam_z4_exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier85.Solution.crown_p02_r4_z4_4_exact_128' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier85.Solution.crown_p02_r4_z4_4_extremal_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier85.Solution.crown_p03_tricolored_sumfree_all_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier85.Solution.crown_p03_ellenberg_gijswijt_all_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier85.Solution.crown_p03_ellenberg_gijswijt_uniform_exponential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Frontier85.Solution.crown_p03_sharp_f3_f5_f7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier85.Solution.crown_p04_croot_sisask_almost_periodicity_L2m' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Frontier85.Solution.crown_p04_kelley_meka_L2m_energy_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier85.Solution.crown_p05_all_tier_infinite_horizon_rankin' depends on axioms: [propext, Quot.sound]
+'Frontier85.Solution.crown_p05_tier8_and_tier9_384_lengths' depends on axioms: [propext, Quot.sound]
+'Frontier85.Solution.crown_p05_halfspace_D64_D128' does not depend on any axioms
+'Frontier85.Solution.crown_p06_exact_c2_z8_eq_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier85.Solution.crown_p06_corners3d_z4_witness_42' depends on axioms: [propext, Quot.sound]
+'Frontier85.Solution.crown_p06_paley_sarkozy_449_to_557_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Frontier85.Solution.crown_p07_shannon_c4t1_d4_all_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier85.Solution.crown_p07_shannon_c16j13_d8_infinite_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Frontier85.Solution.crown_p07_shannon_d8_records_c69_to_c85' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier85.Solution.crown_p07_coprime_three_squares_ap_dvd_24' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Frontier85.Solution.crown_p07_no_four_squares_in_ap_fermat_euler' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Frontier85.AdversarialControls.neg01_kneser_stabilizer_needed_in_z4' depends on axioms: [propext, Quot.sound]
+'Frontier85.AdversarialControls.neg02_r4_z4_4_no_129' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier85.AdversarialControls.neg03_z4_4_no_heavy_fiber_at_128' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Frontier85.AdversarialControls.neg04_eg_f3_n2_capset_and_line_refuted' does not depend on any axioms
+'Frontier85.AdversarialControls.neg05_croot_sisask_nonvacuous_z5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Frontier85.AdversarialControls.neg06_c2_z8_27_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier85.AdversarialControls.neg07_paley_557_12_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Frontier85.AdversarialControls.neg08_paley_509_10_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Frontier85.AdversarialControls.neg09_three_squares_ap_nonvacuous_1_5_7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Frontier85.AdversarialControls.neg10_shannon_c16j13_j1_concrete_c29' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

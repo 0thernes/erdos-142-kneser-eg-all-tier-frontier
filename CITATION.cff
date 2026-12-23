@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+title: "Zero-Mathlib Lean 4 Formalization of Kneser Addition, All-Prime Ellenberg-Gijswijt, Croot-Sisask L^(2m) Almost-Periodicity, Tier-9 Rankin Domination, Exact c_2(Z/8Z)=26, Paley-Sarkozy through p=557, and Infinite D=8 Odd-Cycle Shannon Families"
+message: "If you use this Lean 4.36.0 formalization, oracle, or white paper, please cite it using the metadata below."
+type: software
+version: "1.0.0"
+date-released: "2026-12-23"
+license: Apache-2.0
+repository-code: "https://github.com/0thernes/erdos-142-kneser-eg-all-tier-frontier"
+authors:
+  - family-names: Donahue
+    given-names: Alexander Stephen
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+    email: "0_0@0thernes.art"
+    website: "https://0thernes.art"
+keywords:
+  - "Erdos Problem 142"
+  - "Kneser addition theorem"
+  - "Ellenberg-Gijswijt"
+  - "Croot-Sisask almost-periodicity"
+  - "Rankin bounds"
+  - "2D corners"
+  - "Paley graphs"
+  - "Shannon capacity"
+  - "Fermat-Euler four squares in AP"
+  - "Lean 4"
+  - "formal verification"

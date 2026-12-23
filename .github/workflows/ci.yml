@@ -1,0 +1,72 @@
+name: CI Verification (Zero-Mathlib Lean 4.36.0 + Oracle + Tamper Audit)
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean-kernel-audit:
+    name: Lean 4.36.0 Build + Axiom Audit + leanchecker --fresh + Tamper Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan & pinned Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+
+      - name: Build all Lean targets (Frontier85, Solution, VerifyAxioms)
+        run: lake build
+
+      - name: Audit axioms strictly within [propext, Classical.choice, Quot.sound]
+        run: |
+          lake env lean VerifyAxioms.lean > /tmp/axioms_live.txt
+          cat /tmp/axioms_live.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          txt = Path("/tmp/axioms_live.txt").read_text(encoding="utf-8")
+          matches = re.findall(
+              r"'([^']+)'\s+(?:depends on axioms:\s*\[([^\]]*)\]|(does not depend on any axioms))",
+              txt,
+              flags=re.S,
+          )
+          assert len(matches) == 33, f"Expected 33 audited declarations, got {len(matches)}"
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name, ax_str, no_ax in matches:
+              if no_ax:
+                  continue
+              axs = {a.strip() for a in ax_str.split(",") if a.strip()}
+              bad = axs - allowed
+              assert not bad, f"Disallowed axioms {bad} in: {name}"
+          print(f"[PASS] All {len(matches)} declarations strictly within {sorted(allowed)}")
+          PY
+
+      - name: Independent kernel replay via leanchecker --fresh (full transitive closure)
+        run: lake env leanchecker --fresh Solution
+
+      - name: Run AST-audited zero-float oracle + live Lean kernel tamper rejection
+        run: python3 scripts/verify_frontier85.py --tamper-test
+
+  oracle-and-checksums:
+    name: AST-Audited Oracle + Static Hygiene + SHA-256 Manifest
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify zero-float oracle & Lean hygiene
+        run: python3 scripts/verify_frontier85.py
+
+      - name: Verify SHA-256 checksums manifest
+        run: sha256sum -c CHECKSUMS.sha256

@@ -1,0 +1,28 @@
+schema_version: "1.2"
+id: erdos-142-kneser-eg-all-tier-frontier
+title: "Zero-Mathlib Lean 4 Formalization of Kneser Addition, All-Prime Ellenberg-Gijswijt, Croot-Sisask L^(2m) Almost-Periodicity, Tier-9 Rankin Domination (k=3..512), Exact c_2(Z/8Z)=26, Paley-Sarkozy through p=557, and Infinite D=8 Odd-Cycle Shannon Families"
+author:
+  name: Alexander Stephen Donahue
+  orcid: 0009-0006-8168-9648
+  affiliation: "Independent Researcher, Spokane, WA, USA"
+  email: 0_0@0thernes.art
+  url: https://0thernes.art
+  github: https://github.com/0thernes
+license: Apache-2.0
+lean:
+  toolchain: leanprover/lean4:v4.36.0
+  mathlib: false
+  auto_implicit: false
+  warning_as_error: true
+  root_targets:
+    - Frontier85
+    - VerifyAxioms
+    - Solution
+  allowed_axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  leanchecker_fresh: true
+epistemic_status:
+  erdos_142_open: true
+  scope: "Machine-checked structural theorems, exact finite extremals, infinite families, and zero-float rational bounds across 7 additive-combinatorics pillars; Erdos Problem #142 ($10,000), asymptotic r_k(N), and Rankin's 1/ceil(log_2 k) exponent remain OPEN worldwide."

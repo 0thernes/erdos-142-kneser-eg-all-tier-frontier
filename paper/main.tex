@@ -1,0 +1,590 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage[obeyspaces,spaces,hyphens]{url}
+\makeatletter
+\g@addto@macro{\UrlBigBreaks}{\do\_\do\-\do\.\do\/}
+\makeatother
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\code}[1]{{\footnotesize\nolinkurl{#1}}}
+\newcommand{\mcode}[1]{\text{\footnotesize\texttt{#1}}}
+\emergencystretch=2em
+
+\title[Seven Zero-Mathlib Lean 4 Additive-Combinatorics Frontiers]{%
+Zero-Mathlib Lean 4 Formalization of Kneser Addition, All-Prime Ellenberg--Gijswijt,
+Croot--Sisask $L^{2m}$ Almost-Periodicity, Tier-9 Rankin Domination ($k=3\dots 512$),
+Exact $c_2(\Z/8\Z)=26$, Paley--S\'ark\"ozy through $p=557$,
+and Infinite $D=8$ Odd-Cycle Shannon Families}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+Repository: \url{https://github.com/0thernes/erdos-142-kneser-eg-all-tier-frontier}.
+Status: Preprint; not peer reviewed. All 23 crown theorems and 10 adversarial/non-vacuity
+controls are machine-checked in zero-Mathlib Lean~4.36.0 (\code{autoImplicit = false},
+\code{warningAsError = true}, zero \code{sorry}, zero \code{native_decide}, zero floats),
+replayed by \code{leanchecker --fresh}, and cross-checked by an AST-audited zero-float oracle.}
+
+\subjclass[2020]{Primary 11B25, 11B30, 05D10; Secondary 05C69, 11D25, 68V20}
+\keywords{Erd\H{o}s Problem 142, Kneser addition theorem, Ellenberg--Gijswijt capset bound,
+Croot--Sisask almost-periodicity, Rankin progression-free sets, Ajtai--Szemer\'edi corners,
+Paley--S\'ark\"ozy graphs, Shannon capacity of odd cycles, Fermat--Euler four squares in AP,
+Lean 4 formal verification}
+
+\begin{document}
+
+\begin{abstract}
+We present a self-contained, zero-Mathlib Lean~4.36.0 formalization library
+(\code{erdos-142-kneser-eg-all-tier-frontier}) establishing 23 machine-checked crown
+theorems and 10 pure-kernel non-vacuity and adversarial negative-control theorems across
+seven pillars motivated by Erd\H{o}s Problem~\#142 and additive combinatorics:
+\begin{enumerate}
+  \item[\textbf{(P1)}] \emph{Kneser's Addition Theorem on all finite abelian groups} via
+  DeVos's convergent method, yielding universal all-prime Cauchy--Davenport, an $\F_2^n$
+  sumset stabilizer dichotomy, and Freiman's $3/2$-threshold theorem.
+  \item[\textbf{(P2)}] \emph{Karam's exponential bound on $(\Z/4\Z)^n$}
+  ($175^n |A| \le 3 \cdot 696^n$), an independent exact closure $r_4((\Z/4\Z)^4) = 128$,
+  and a \emph{new extremal fiber rigidity theorem} proving every 128-point proper-4-AP-free
+  subset has uniform fiber profile $|A_u| = 8$ for all $u \in \F_2^4$.
+  \item[\textbf{(P3)}] \emph{All-prime Ellenberg--Gijswijt and Tricolored Sum-Free Theorems}
+  via a Gaussian-elimination-free Tao slice-rank diagonal lemma over every prime $\F_p$,
+  uniform zero-float decay $78732^n |A|^3 \le 27 \cdot 75449^n p^{3n}$ ($< (0.986 p)^n$),
+  and sharp bounds for $\F_3^n$ ($2.756^n$), $\F_5^n$ ($4.487^n$), and $\F_7^n$ ($6.224^n$).
+  \item[\textbf{(P4)}] \emph{Croot--Sisask $L^{2m}$ Almost-Periodicity} on arbitrary finite
+  abelian groups for all $m, k \ge 1$, together with the Kelley--Meka $L^{2m}$ convolution
+  energy H\"older bridge.
+  \item[\textbf{(P5)}] \emph{All-tier Rankin domination}: explicit zero-float certificates for
+  all 256 new Tier-9 lengths $k = 257\dots 512$ ($C_k < 87.7052$ for $\gamma = 1$,
+  $C_{512} < 81.2041$ for $\gamma = 1/2$, extending the unbroken explicit certified sweep to
+  510 consecutive lengths $k = 3\dots 512$), unconditional 5-stage infinite-horizon domination
+  for all $n \ge 6$ ($< 1/86$ and $< 1/173$), and exact $D = 64, 128$ antipodal half-spaces.
+  \item[\textbf{(P6)}] \emph{Exact 2D corners $c_2(\Z/8\Z) = 26$} via involutive
+  $(\Z/8\Z)^\times$ affine symmetry and progressive orbit-rank branch-and-bound
+  ($3{,}273$ nodes across 15 canonical orbits), an independent 42-point witness check for
+  $c_3(\Z/4\Z)$, and \emph{four brand-new Paley--S\'ark\"ozy exact closures}
+  $p \in \{509, 521, 541, 557\}$ (together with $449, 457, 461$), extending the unbroken
+  pure-kernel Paley--S\'ark\"ozy frontier to 48 consecutive primes $p \equiv 1 \pmod 4 \le 557$.
+  \item[\textbf{(P7)}] \emph{Infinite $D=4$ and $D=8$ odd-cycle Shannon capacity families}
+  ($\forall t \ge 4$ on $C_{4t+1}^{\boxtimes 4}$, and a world-first unconditional
+  $\forall j \ge 1 \to \infty$ $D=8$ family on $C_{16j+13}^{\boxtimes 8}$ strictly beating
+  $D = 4^2$), \emph{four new pure-kernel $D=8$ records} ($C_{69}, C_{73}, C_{77}, C_{85}$)
+  strictly beating $D = 4^2$, and a complete zero-Mathlib $\N$ proof of the
+  \emph{Fermat--Euler Four-Squares-in-AP Impossibility Theorem}.
+\end{enumerate}
+Every proof compiles cleanly with zero \code{sorry}, zero \code{native_decide}, zero
+floating-point arithmetic, and axioms strictly within
+\code{[propext, Classical.choice, Quot.sound]}. We emphasize explicitly that Erd\H{o}s
+Problem~\#142 (\$10{,}000), asymptotic $r_k(N)$ bounds, Rankin's asymptotic exponent
+$1/\lceil\log_2 k\rceil$, and external peer review remain open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Epistemic Boundaries}
+\label{sec:intro}
+
+Erd\H{o}s Problem~\#142 asks for sharp asymptotic bounds on $r_k(N)$, the maximum size of a
+subset of $\{1,\dots,N\}$ containing no nontrivial $k$-term arithmetic progression ($k$-AP),
+sufficient to resolve the Erd\H{o}s--Tur\'an divergence conjecture
+$\sum_{a \in A} 1/a = \infty \implies A$ contains arbitrarily long arithmetic progressions.
+Although the overarching \$10{,}000 conjecture remains wide open worldwide, modern additive
+combinatorics has assembled a deep toolkit of structural theorems, exact finite extremals,
+constructive lower-bound families, and finite-field or finite-group model problems.
+
+The goal of this paper and its accompanying zero-Mathlib Lean~4.36.0 repository is to close
+seven distinct formalization and mathematical blindspots simultaneously under a minimal trust
+base (zero Mathlib, \code{autoImplicit = false}, \code{warningAsError = true}, zero
+\code{native_decide}, zero floating-point arithmetic, and independent \code{leanchecker --fresh}
+replay). Table~\ref{tab:summary} summarizes the seven pillars and classifies every claim by
+its exact epistemic status.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the seven zero-Mathlib Lean~4.36.0 pillars (\code{Frontier85.P01}--\code{P07}).}
+\label{tab:summary}
+\footnotesize
+\begin{tabular}{@{}c>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\toprule
+Pillar & Lean Module & Crown Results & Status / Novelty \\
+\midrule
+\textbf{P1} & \code{P01_Kneser}\newline\code{AdditiveCore} &
+Kneser addition on all finite abelian groups; Cauchy--Davenport; $\F_2^n$ dichotomy; Freiman $3/2$ &
+Known formalized (zero-Mathlib; absent from Mathlib4) \\
+\textbf{P2} & \code{P02_KaramZ4}\newline\code{ExponentialAndExact128} &
+Karam $175^n |A| \le 3\cdot 696^n$; $r_4((\Z/4\Z)^4)=128$; \textbf{uniform fiber rigidity} $\forall u, |A_u|=8$ &
+New rigidity theorem + indep.\ check of \cite{donahue2026karam085,donahue2026z4hadamard} \\
+\textbf{P3} & \code{P03_AllPrime}\newline\code{EllenbergGijswijt} &
+All-prime Ellenberg--Gijswijt \& Tricolored Sum-Free; uniform $< (0.986 p)^n$; $\F_3, \F_5, \F_7$ certs &
+Known formalized (all primes $p$, zero Gauss elim.) \\
+\textbf{P4} & \code{P04_CrootSisask}\newline\code{AlmostPeriodicity} &
+Croot--Sisask $L^{2m}$ almost-periodicity ($\forall G, m, k$); Kelley--Meka $L^{2m}$ energy bridge &
+Known formalized (zero-Mathlib, all $m,k\ge 1$) \\
+\textbf{P5} & \code{P05_AllTierRankin}\newline\code{InfiniteHorizon} &
+\textbf{New Tier-9 ($k=257\dots 512$)}, 510 consecutive lengths; $\forall n \ge 6$ $<1/86, <1/173$; $D=64,128$ &
+New Tier-9 (256 lengths) + infinite horizon ($n \ge 6$) \\
+\textbf{P6} & \code{P06_ExactCorners}\newline\code{Z8AndPaley557} &
+\textbf{Exact $c_2(\Z/8\Z) = 26$}; 42-pt $c_3(\Z/4\Z)$ check; \textbf{4 new Paley} $509, 521, 541, 557$ (48 total $\le 557$) &
+New exact $c_2(\Z/8\Z)=26$ + 4 new Paley closures \\
+\textbf{P7} & \code{P07_AllCycle}\newline\code{ShannonD8AndRecords} &
+\textbf{New $\forall j\ge 1$ $D=8$ $C_{16j+13}$ family} ($> D=4^2$); \textbf{4 new $D=8$ records $C_{69..85}$}; Fermat--Euler 4-sq AP &
+New infinite $D=8$ family + 4 records + Fermat--Euler \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Explicit Non-Claims and Upstream Attribution]
+\label{rem:nonclaims}
+To maintain strict epistemic hygiene:
+\begin{enumerate}
+  \item Erd\H{o}s Problem~\#142 (\$10{,}000), asymptotic improvements to $r_3(N)$, $r_4(N)$,
+  or $r_k(N)$, Rankin's asymptotic exponent $1/\lceil\log_2 k\rceil$, and external peer
+  review remain \textbf{open}.
+  \item Every classical theorem formalized here is attributed to its original authors:
+  Kneser~\cite{kneser1953}, DeVos~\cite{devos2013}, Davenport~\cite{davenport1935},
+  Freiman~\cite{freiman1973}, Karam~\cite{karam2026}, Ellenberg--Gijswijt~\cite{ellenberg2017},
+  Tao~\cite{tao2016slicerank}, Blasiak et al.~\cite{blasiak2017},
+  Croot--Sisask~\cite{crootsisask2010}, Kelley--Meka~\cite{kelleymeka2023},
+  Rankin~\cite{rankin1961}, Behrend~\cite{behrend1946}, Elkin~\cite{elkin2011},
+  O'Bryant~\cite{obryant2011}, Ajtai--Szemer\'edi~\cite{ajtaiszemeredi1974},
+  S\'ark\"ozy~\cite{sarkozy1978}, Shannon~\cite{shannon1956},
+  Bohman--Holzman~\cite{bohmanholzman2003}, Mathew--\"Osterg\aa rd~\cite{mathewostergard2017},
+  and Fermat/Euler~\cite{dickson1920}.
+  \item Prior sibling archive papers by the same author are credited explicitly where results
+  overlap or build incrementally: \code{0TH-2026-085}~\cite{donahue2026karam085} previously
+  formalized Karam's sharper $\frac{5}{2}\cdot 3.97652^n + \frac{1}{2}\cdot 2^n$ bound and
+  exact $c_3(\Z/4\Z)=42$; \code{erdos142-z4-4-exact128-hadamard}~\cite{donahue2026z4hadamard}
+  established the initial exact closure $r_4((\Z/4\Z)^4)=128$; and
+  \code{0TH-2026-086}~\cite{donahue2026seven086} previously formalized Tier-8 ($k=129\dots 256$)
+  and Paley primes $449, 457, 461$.
+\end{enumerate}
+\end{remark}
+
+\FloatBarrier
+\section{Pillar 1: Kneser's Addition Theorem on All Finite Abelian Groups}
+\label{sec:p01}
+
+A finite abelian group of order $N \ge 1$ is modeled in \code{Frontier85.Kneser} as a record
+\code{FinAbGroup N} on \code{Fin N}. For Boolean indicator sets $A, B : \mcode{Fin N} \to \mcode{Bool}$,
+we define the sumset $A+B$ and the stabilizer subgroup
+$H(S) = \{g \in G : g + S = S\}$.
+
+\begin{theorem}[Kneser's Addition Theorem, \code{crown_p01_kneser_finite_abelian}]
+\label{thm:kneser}
+For every finite abelian group $G$ of order $N \ge 1$ and nonempty $A, B \subseteq G$, letting
+$H = H(A+B)$,
+\[
+  |A + B| + |H| \;\ge\; |A + H| + |B + H| \;\ge\; |A| + |B|.
+\]
+\end{theorem}
+
+\begin{proof}[Formal Proof Strategy]
+We formalize DeVos's~\cite{devos2013} short convergent-pair proof completely inside core Lean~4:
+inducing on $|A+B| + |A|$, if $H(A+B)$ is nontrivial we pass to the quotient group
+\code{quotGroup G hH} on canonical coset representatives \code{repsList G H}; otherwise we
+perform a Dyson $e$-transform producing strictly smaller convergent pairs $(A', B')$ with
+$|A'+B'| \le |A+B|$ and $|A'| < |A|$ until stability is forced. From
+Theorem~\ref{thm:kneser} and Lagrange's theorem (\code{lagrange_subgroup_dvd}), we deduce
+in twelve lines:
+\begin{itemize}
+  \item \textbf{All-Prime Cauchy--Davenport} (\code{crown_p01_cauchy_davenport_prime}):
+  for every prime $p$ and nonempty $A, B \subseteq \Z/p\Z$,
+  $|A+B| \ge \min(p, |A| + |B| - 1)$.
+  \item \textbf{$\F_2^n$ Stabilizer Dichotomy} (\code{f2_sumset_kneser_dichotomy}):
+  for nonempty $A \subseteq \F_2^n$, $H = H(A+A)$ is an $\F_2$-subspace satisfying
+  $H \subseteq A+A$, $|H| \mid 2^n$, and $|A+A| + |H| \ge 2|A|$.
+  \item \textbf{Freiman $3/2$-Threshold} (\code{crown_p01_freiman_three_halves}):
+  if $2|A+A| < 3|A|$ in any finite abelian group, then $2|H(A+A)| > |A|$ and
+  $|A+A| = |A + H(A+A)|$.
+\end{itemize}
+Negative control \code{neg01_kneser_stabilizer_needed_in_z4} verifies on $A = \{0,2\} \subset \Z/4\Z$
+that $|A+A| = 2 < 2|A|-1 = 3$ while $|H(A+A)| = 2$, confirming sharpness of the stabilizer term.
+\end{proof}
+
+\FloatBarrier
+\section{Pillar 2: Karam's Exponential Bound, Exact \texorpdfstring{$r_4((\Z/4\Z)^4)=128$}{r4((Z/4Z)4)=128}, and Extremal Fiber Rigidity}
+\label{sec:p02}
+
+Encoding $(\Z/4\Z)^n$ via the $2$-adic fiber decomposition $(u, v) \in \F_2^n \times \F_2^n
+\leftrightarrow u + 2v \pmod 4$, a subset $A \subseteq (\Z/4\Z)^n$ is \emph{proper-4-AP-free}
+(\code{Proper4APFreeZ4 n A}) if it contains no arithmetic progression $x, x+d, x+2d, x+3d$
+with $2d \ne 0$ (equivalently $d_u \ne 0$).
+
+\begin{theorem}[Karam Bound, Exact $r_4((\Z/4\Z)^4)=128$, and Uniform Fiber Rigidity]
+\label{thm:p02}
+\leavevmode
+\begin{enumerate}
+  \item By \code{crown_p02_karam_z4_exponential}, for every $n \ge 1$ and every
+  proper-4-AP-free $A \subseteq (\Z/4\Z)^n$,
+  \[
+    175^n \, |A| \;\le\; 3 \cdot 696^n \qquad \bigl(696/175 \approx 3.97714 < 4\bigr).
+  \]
+  \item (\code{crown_p02_r4_z4_4_exact_128}) $r_4((\Z/4\Z)^4) = 128$ exactly,
+  independently cross-checking~\cite{donahue2026z4hadamard}.
+  \item (\code{crown_p02_r4_z4_4_extremal_rigidity}, \textbf{New}) Every extremal
+  proper-4-AP-free subset $A \subseteq (\Z/4\Z)^4$ with $|A| = 128$ has \emph{uniform fiber
+  profile}: $|A_u| = 8$ for every $u \in \F_2^4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof Outline]
+Part~(1) formalizes Karam's~\cite{karam2026} $\F_2$ Schur-product rank method via
+\code{exists_non_orthogonal_in_ker} (Lemma~2.1 of~\cite{karam2026}),
+\code{f2_schur_rank_le}, \code{f2_diag_rank_ge}, and two pure-integer Chernoff
+certificates ($9^{56}\cdot 175^{56} \le 348^{56}\cdot 5^{31}\cdot 4^{25}$ and
+$9^{56}\cdot 175^{28} \le 348^{28}\cdot 8^{50}$). (Note that \code{0TH-2026-085}~\cite{donahue2026karam085}
+proves the sharper base $3.97652$.)
+For Parts~(2)--(3), Pillar~1's $\F_2^4$ Kneser stabilizer dichotomy
+(\code{z4_kneser_fiber_dichotomy}) forces every proper-4-AP-free subset $A \subseteq (\Z/4\Z)^4$
+having any heavy fiber $|A_{u_0}| \ge 9$ to satisfy $|A| \le 127$ via a proved-sound
+923-node pure-kernel branch-and-bound refutation (\code{r4_z4_4_heavy_fiber_le_127}).
+Consequently $|A| \le 16 \cdot 8 = 128$, and equality $|A| = 128$ forces $|A_u| \le 8$ for
+all 16 fibers and hence $|A_u| = 8$ for every $u \in \F_2^4$.
+\end{proof}
+
+\FloatBarrier
+\section{Pillar 3: All-Prime Ellenberg--Gijswijt and Tricolored Sum-Free Theorem}
+\label{sec:p03}
+
+To avoid Mathlib linear algebra and matrix Gaussian elimination altogether, we formalize
+Tao's~\cite{tao2016slicerank} slice-rank diagonal lemma directly over $\F_p$ for \emph{every}
+prime $p$ using pure pigeonhole cardinality counting on base-$p$ packed kernel vectors
+(\code{fp_exists_large_support_ker} and \code{fp_slice_rank_diag_le}).
+
+\begin{theorem}[All-Prime Ellenberg--Gijswijt \& Tricolored Sum-Free, \code{Frontier85.P03}]
+\label{thm:p03}
+Let $p$ be any prime, $n \ge 0$, and $N(p,n,d) = |\{\alpha \in \{0,\dots,p-1\}^n : \sum_i \alpha_i \le d\}|$.
+\begin{enumerate}
+  \item (\code{crown_p03_tricolored_sumfree_all_prime}) Any $m$-element tricolored
+  diagonal solution to $ax + by + cz = 0$ in $\F_p^n$ satisfies
+  $m \le 3\,N(p, n, \lfloor (p-1)n/3 \rfloor)$.
+  \item (\code{crown_p03_ellenberg_gijswijt_all_prime}) If $(a+b+c) \equiv 0 \pmod p$
+  and $A \subseteq \F_p^n$ has no nontrivial solution to $ax+by+cz=0$, then
+  $|A| \le 3\,N(p, n, \lfloor (p-1)n/3 \rfloor)$.
+  \item (\code{crown_p03_ellenberg_gijswijt_uniform_exponential}) For every odd prime
+  $p \ge 3$ and every such $A \subseteq \F_p^n$,
+  \[
+    78732^n \, |A|^3 \;\le\; 27 \cdot 75449^n \, p^{3n}
+    \qquad \bigl((75449/78732)^{1/3} \approx 0.98591 < 0.986\bigr).
+  \]
+  \item (\code{crown_p03_sharp_f3_f5_f7}) Zero-float per-prime specializations give
+  $1000^n |A| \le 3 \cdot 2756^n$ in $\F_3^n$ (capsets),
+  $1000^n |A| \le 3 \cdot 4487^n$ in $\F_5^n$, and
+  $1000^n |A| \le 3 \cdot 6224^n$ in $\F_7^n$.
+\end{enumerate}
+\end{theorem}
+
+\FloatBarrier
+\section{Pillar 4: Croot--Sisask \texorpdfstring{$L^{2m}$}{L\textasciicircum(2m)} Almost-Periodicity and Kelley--Meka Bridge}
+\label{sec:p04}
+
+Let $G$ be any finite abelian group of order $N \ge 1$, $A, S \subseteq G$ nonempty, and
+$f : G \to \Z$. Write $(1_A * f)(x) = \sum_{a \in A} f(x-a)$ (\code{convSet G A f x}) and
+$\|f\|_{2m}^{2m} = \sum_{x \in G} f(x)^{2m}$ (\code{lpNormPow f m}).
+
+\begin{theorem}[Croot--Sisask $L^{2m}$ Almost-Periodicity \& Energy Bridge, \code{Frontier85.P04}]
+\label{thm:p04}
+For every finite abelian group $G$, nonempty $A, S \subseteq G$, $f : G \to \Z$, and
+all integers $m, k \ge 1$:
+\begin{enumerate}
+  \item (\code{crown_p04_croot_sisask_almost_periodicity_L2m}) There exists $X \subseteq S$
+  with $|A|^k |S| \le 2\,|A+S|^k |X|$ such that for all $s_1, s_2 \in X$,
+  \[
+    \sum_{x \in G} \Bigl(k\,(1_A * f)(x - (s_1 - s_2)) - k\,(1_A * f)(x)\Bigr)^{2m}
+    \;\le\; 2\,(4m)^{2m} k^m |A|^{2m} \, \|f\|_{2m}^{2m}.
+  \]
+  \item (\code{crown_p04_kelley_meka_L2m_energy_bridge}) For any $A, B \subseteq G$
+  and $m \ge 1$,
+  \[
+    \bigl(|A|\,|B|\bigr)^{2m}
+    \;\le\; |A+B|^{2m-1} \sum_{x \in G} (1_A * 1_B)(x)^{2m}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+The proof formalizes the exact multinomial zero-singleton moment inequality
+(Khintchine--Marcinkiewicz--Zygmund combinatorics over $k$-tuples in $A^k$) entirely in exact
+integer arithmetic, followed by an exact Cauchy--Schwarz/pigeonhole fiber selection on $A^k$
+over $A+S$~\cite{crootsisask2010}, and discrete integer H\"older/Jensen induction for the
+Kelley--Meka~\cite{kelleymeka2023} energy inequality.
+
+\FloatBarrier
+\section{Pillar 5: All-Tier Rankin Domination Through \texorpdfstring{$k = 512$}{k = 512} and Infinite Horizon \texorpdfstring{$n \ge 6$}{n >= 6}}
+\label{sec:p05}
+
+In Rankin's~\cite{rankin1961} iterated Behrend construction for $k$-AP-free sets, the tier
+$n = \lceil \log_2 k \rceil$ controls the exponent $1/n$ in
+$r_k(N) \ge N \exp(-C_k (\log N)^{1/n})$, with classical tier base
+$\text{classicTierPow}(n) = n^n \cdot 2^{n(n-1)/2}$. Building on exact rational arithmetic
+(\code{Frontier85.RatLog}) and extending prior Tier-8 bounds~\cite{donahue2026seven086}, we
+certify both the full Tier-9 block and an unconditional infinite-horizon domination theorem.
+
+\clearpage
+\begin{theorem}[Tier-9 Certification ($k = 257\dots 512$) and Infinite-Horizon Domination]
+\label{thm:p05}
+\leavevmode
+\begin{enumerate}
+  \item By \code{crown_p05_all_tier_infinite_horizon_rankin}, for \emph{every} tier
+  $n \ge 6$ (covering all progression lengths $k \ge 33 \to \infty$), our 5-stage zero-float
+  upper bound \code{ourTierPowHi} satisfies unconditionally:
+  \[
+    \mcode{ourTierPowHi}(n, 1) < \frac{11{,}810{,}413}{1{,}024{,}000{,}000}\,\mcode{classicTierPow}(n)
+    < \frac{1}{86}\,\mcode{classicTierPow}(n),
+  \]
+  and for the $\gamma = 1/2$ power-of-two specialization ($k = 2^n$),
+  \[
+    173 \cdot \mcode{ourTierPowHi}(n, \tfrac{1}{2}) < \mcode{classicTierPow}(n).
+  \]
+  \item (\code{crown_p05_tier8_and_tier9_384_lengths}) Explicit zero-float certificates
+  hold across all 128 Tier-8 lengths ($k=129\dots 256$, classic $64\sqrt{2}\approx 90.5097$):
+  $C_k < 51.8133$ ($\gamma=1$) and $C_{256} < 47.5130$ ($\gamma=1/2$); and across \textbf{all
+  256 new Tier-9 lengths} ($k=257\dots 512$, classic $144.000$ exact):
+  \[
+    C_k < 87.7052 \;\;(-39.09\%,\; \gamma=1),
+    \qquad
+    C_{512} < 81.2041 \;\;(-43.61\%,\; \gamma=\tfrac{1}{2}).
+  \]
+  Combined with $k = 3\dots 128$ ($126$ lengths), this extends the unbroken explicit certified
+  sweep to $126 + 128 + 256 = 510$ consecutive progression lengths $k = 3\dots 512$.
+  \item (\code{crown_p05_halfspace_D64_D128}) Exact antipodal half-space counts
+  $(3^m - 1)/2$ are certified for $D = 64$ ($m=32$) and $D = 128$ ($m=64$):
+  \[
+    \frac{3^{32}-1}{2} = 926{,}510{,}094{,}425{,}920,
+    \qquad
+    \frac{3^{64}-1}{2} = 1{,}716{,}841{,}910{,}146{,}256{,}242{,}328{,}924{,}544{,}640.
+  \]
+\end{enumerate}
+\end{theorem}
+
+Note that Theorem~\ref{thm:p05} improves explicit prefactor constants $C_k$ over Rankin's
+classic constants while leaving the asymptotic exponent $1/\lceil\log_2 k\rceil$ unchanged.
+
+\FloatBarrier
+\section{Pillar 6: Exact 2D Corners \texorpdfstring{$c_2(\Z/8\Z) = 26$}{c2(Z/8Z) = 26} and Paley--S\'ark\"ozy Through \texorpdfstring{$p = 557$}{p = 557}}
+\label{sec:p06}
+
+\subsection{Exact 2D Corners \texorpdfstring{$c_2(\Z/8\Z) = 26$}{c2(Z/8Z) = 26}}
+A subset $A \subseteq (\Z/8\Z)^2$ is \emph{corner-free} (\code{IsCornerFreeZ8 A}) if it
+contains no triple $\{(x,y), (x+d,y), (x,y+d)\}$ with $1 \le d \le 7$~\cite{ajtaiszemeredi1974}.
+
+\begin{theorem}[Exact 2D Corners $c_2(\Z/8\Z) = 26$, \code{crown_p06_exact_c2_z8_eq_26}]
+\label{thm:c2z8}
+The maximum cardinality of a 2D corner-free subset of $(\Z/8\Z)^2$ is exactly $26$:
+there exists an explicit 26-point corner-free subset \code{witC2Z8}, and every
+$A \subseteq (\Z/8\Z)^2$ satisfying \code{IsCornerFreeZ8 A} has $|A| \le 26$.
+\end{theorem}
+
+\begin{proof}[Pure-Kernel Symmetry and Orbit-Rank Reduction]
+Every unit $a \in (\Z/8\Z)^\times = \{1,3,5,7\}$ satisfies $a^2 \equiv 1 \pmod 8$, so the
+affine transformations $(x,y) \mapsto (ax + r_x, ay + b) \pmod 8$ form a 256-element group
+preserving \code{IsCornerFreeZ8} and acting involutively on row masks. All 256 8-bit row masks
+of popcount $\ge 4$ collapse into exactly 15 canonical affine orbits
+\[
+  \mcode{canonRepsZ8} = [255, 127, 95, 119, 63, 87, 31, 47, 55, 85, 39, 51, 15, 23, 27].
+\]
+Assigning an affine-invariant priority rank \code{orbitRank8} $\in \{1,\dots,15\}$ (stored in a
+256-entry lookup table verified by \code{checkOrbitRankProps_true}) and translating a
+maximum-rank row to row~$0$ restricts every remaining row $r \in \{1,\dots,7\}$ to masks of
+rank $\le \mcode{orbitRank8}(m_0)$. Pairing this progressive orbit exclusion with precomputed
+8-bit forbidden masks, minimum-remaining-values (MRV) row selection, and proved-sound slack
+pruning (\code{hasSum27Z8_sound}) reduces the complete upper-bound proof across all 15 orbits
+to just $3{,}273$ search nodes ($964{,}636$ compatibility checks), discharged directly by
+\code{decide +kernel} in under $4.5$ minutes. We also include an independent 42-point witness
+verification for $c_3(\Z/4\Z)$ (\code{crown_p06_corners3d_z4_witness_42}), cross-checking
+the exact closure $c_3(\Z/4\Z) = 42$ of~\cite{donahue2026karam085}.
+\end{proof}
+
+\subsection{Paley--S\'ark\"ozy Exact Closures Through \texorpdfstring{$p = 557$}{p = 557} (48 Consecutive Primes)}
+For a prime $p \equiv 1 \pmod 4$, a subset $A \subseteq \Z/p\Z$ is \emph{square-difference-free}
+(\code{IsSqDiffFree p A}) iff it is an independent set in the Paley graph $P_p$~\cite{sarkozy1978}.
+In \code{P06a_PaleyCore10}, we upgrade the bitset representation to a depth-10 complete
+binary tree \code{BoolTree} supporting $p \le 1024$ and verify a universal greedy-peeling
+clique refuter (\code{refutePaley_sound}) certifying seven consecutive primes $449 \le p \le 557$.
+
+\begin{theorem}[Paley--S\'ark\"ozy Exact Frontier Through $p=557$]
+\label{thm:paley557}
+Via \code{crown_p06_paley_sarkozy_449_to_557_exact}, the exact independence numbers $\alpha(P_p)$ for all seven primes $p \equiv 1 \pmod 4$ in
+$[449, 557]$ are listed in Table~\ref{tab:paley}. Together with prior closures for $p \le 461$
+(specifically $449, 457, 461$ in~\cite{donahue2026seven086}), the four brand-new closures
+$p \in \{509, 521, 541, 557\}$ advance the unbroken pure-kernel Lean~4 frontier to \textbf{48
+consecutive primes} $p \equiv 1 \pmod 4 \le 557$.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact pure-kernel Paley--S\'ark\"ozy independence numbers $\alpha(P_p)$ for $449 \le p \le 557$.}
+\label{tab:paley}
+\small
+\begin{tabular}{@{}rrlp{7.4cm}@{}}
+\toprule
+Prime $p$ & $\alpha(P_p)$ & Status & Kernel-Certified Maximum Witness $W \subset \Z/p\Z$ \\
+\midrule
+$449$ & $9$  & Re-verified~\cite{donahue2026seven086} & $\{0, 3, 6, 27, 33, 136, 267, 319, 422\}$ \\
+$457$ & $11$ & Re-verified~\cite{donahue2026seven086} & $\{0, 5, 10, 40, 45, 111, 177, 182, 212, 217, 222\}$ \\
+$461$ & $11$ & Re-verified~\cite{donahue2026seven086} & $\{0, 2, 10, 42, 44, 52, 220, 228, 230, 285, 434\}$ \\
+$\mathbf{509}$ & $\mathbf{9}$  & \textbf{New closure} & $\{0, 2, 10, 12, 52, 60, 194, 252, 254\}$ \\
+$\mathbf{521}$ & $\mathbf{9}$  & \textbf{New closure} & $\{0, 3, 6, 30, 152, 187, 193, 247, 334\}$ \\
+$\mathbf{541}$ & $\mathbf{11}$ & \textbf{New closure} & $\{0, 2, 8, 10, 99, 160, 193, 210, 280, 341, 393\}$ \\
+$\mathbf{557}$ & $\mathbf{11}$ & \textbf{New closure} & $\{0, 2, 5, 13, 58, 147, 204, 224, 349, 370, 512\}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{Pillar 7: Infinite \texorpdfstring{$D=8$}{D=8} Odd-Cycle Shannon Families, \texorpdfstring{$C_{69..85}$}{C69..85} Records, and Fermat--Euler}
+\label{sec:p07}
+
+\subsection{Cyclic-Quotient Packing and Infinite \texorpdfstring{$D=4$}{D=4} / \texorpdfstring{$D=8$}{D=8} Families}
+For the odd cycle $C_n$ ($n \ge 5$), the strong power $C_n^{\boxtimes D}$ has independence
+number $\alpha(C_n^{\boxtimes D})$ and Shannon capacity
+$\Theta(C_n) = \sup_D \alpha(C_n^{\boxtimes D})^{1/D}$~\cite{shannon1956,bohmanholzman2003,mathewostergard2017}.
+In \code{P07_AllCycleShannonD8AndRecords}, we formalize a universal $2r$-dimensional cyclic-quotient
+packing criterion (\code{cyclic_quotient_packing_d4} and \code{cyclic_quotient_packing_d8}):
+if a multiplier tuple $c = (c_0,\dots,c_{r-1})$ ensures that for every nonzero $d \in \Z/M\Z$
+some residue $(c_i d) \bmod M$ lies in the wide window $[4M/n, (n-4)M/n]$, then
+$\alpha(C_n^{\boxtimes 2r}) \ge M \cdot n^r$.
+
+\begin{theorem}[Infinite $D=4$ and $D=8$ Families Strictly Beating Lower Powers]
+\label{thm:shannon-inf}
+\leavevmode
+\begin{enumerate}
+  \item By \code{crown_p07_shannon_c4t1_d4_all_t} (\textbf{New}), for \emph{every} integer
+  $t \ge 4$, letting $n = 4t+1$,
+  \[
+    \alpha(C_{4t+1}^{\boxtimes 4}) \;\ge\; \bigl(t^2 + \lfloor t/4 \rfloor\bigr)(4t+1)^2
+    \;>\; \bigl(t(4t+1)\bigr)^2.
+  \]
+  \item (\code{crown_p07_shannon_c16j13_d8_infinite_family}, \textbf{World-First Infinite
+  $D=8$ Family Beating $D=4^2$}) For \emph{every} integer $j \ge 1$, letting $n = 16j+13$,
+  $t = 4j+3$, $m = t^2 + j$, and $M = m^2 + 12j^2 + 18j + 6$,
+  \[
+    \alpha(C_{16j+13}^{\boxtimes 8}) \;\ge\; M \cdot n^4 \;>\; (m \cdot n^2)^2.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[6-Piece Constant-Quotient Proof of Part~(2)]
+Take multiplier tuple $c = (1, t, m, t m + 2j + 2)$ and set $s = j - 1 \ge 0$. Every
+residue $u \in [1, 4M/n)$ is covered by one of six explicit quotient pieces with exact
+quotient sequence $(0, 0, t-1, 0, t-1, t^2-1)$:
+\begin{itemize}
+  \item Piece 1 ($1 \le u \le t-1$): $c_3 u$, $q = 0$;
+  \item Piece 2 ($t \le u \le m-t$): $c_2 u$, $q = 0$;
+  \item Piece 3 ($m-t+1 \le u \le m-1$): $c_3 u$, $q = t-1$;
+  \item Piece 4 ($m \le u$ and $n t u \le (n-4)M$): $c_1 u$, $q = 0$;
+  \item Piece 5 ($(n-4)M < n t u$ and $u \le t m - s - 2$): $c_2 u$, $q = t-1$;
+  \item Piece 6 ($t m - s - 1 \le u < 4M/n$): $c_3 u$, $q = t^2 - 1$.
+\end{itemize}
+Each boundary reduces to a degree-$\le 5$ polynomial identity in $s \ge 0$ whose coefficients
+are all strictly positive integers (verified in \code{f16_p1_lo} through \code{f16_p6_hi}).
+\end{proof}
+
+\subsection{Four Brand-New Pure-Kernel \texorpdfstring{$D=8$}{D=8} Odd-Cycle Records (\texorpdfstring{$C_{69}, C_{73}, C_{77}, C_{85}$}{C69, C73, C77, C85})}
+\begin{theorem}[New $D=8$ Records Strictly Beating $D=4^2$]
+\label{thm:shannon-rec}
+Via \code{crown_p07_shannon_d8_records_c69_to_c85}, Table~\ref{tab:shannon} reports four brand-new pure-kernel $D=8$ odd-cycle Shannon capacity
+lower bounds past $C_{61}$—every one strictly improving upon its $D=4^2$ square baseline
+$m_4^2$—together with the $D=4$ baseline for $C_{65}$.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Kernel-certified odd-cycle Shannon capacity lower bounds (\code{Frontier85.P07}).}
+\label{tab:shannon}
+\small
+\begin{tabular}{@{}ccrrrrl@{}}
+\toprule
+Cycle & $D$ & $M$ & $m_4^2$ ($D=4^2$) & Gain $\Delta M$ & $\alpha(C_n^{\boxtimes D}) \ge$ & Certified $\Theta(C_n) \ge$ \\
+\midrule
+$C_{65}$ & $4$ & $260$     & ---      & ---    & $1{,}098{,}500$             & $32.374217375832$ \\
+$C_{69}$ & $8$ & $85{,}922$ & $85{,}849$ & $+73$  & $1{,}947{,}604{,}370{,}562$  & $34.370637906392$ \\
+$C_{73}$ & $8$ & $107{,}748$ & $107{,}584$ & $+164$ & $3{,}059{,}853{,}671{,}268$ & $36.367427545004$ \\
+$C_{77}$ & $8$ & $133{,}498$ & $133{,}225$ & $+273$ & $4{,}692{,}860{,}667{,}418$ & $38.364514579427$ \\
+$C_{85}$ & $8$ & $199{,}027$ & $198{,}916$ & $+111$ & $10{,}389{,}333{,}791{,}875$ & $42.371463282478$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Fermat--Euler Four-Squares-in-AP Impossibility in Zero-Mathlib \texorpdfstring{$\N$}{N}}
+\begin{theorem}[Coprime 3-AP Step $24 \mid d$ and Fermat--Euler Impossibility]
+\label{thm:fermat-euler}
+\leavevmode
+\begin{enumerate}
+  \item (\code{crown_p07_coprime_three_squares_ap_dvd_24}) If $a < b$,
+  $a^2 + c^2 = 2b^2$, and $\gcd(a, b) = 1$, then $a, b, c$ are all odd and
+  $24 \mid (b^2 - a^2)$.
+  \item By \code{crown_p07_no_four_squares_in_ap_fermat_euler}, there exist no natural
+  numbers $a < b < c < d$ such that $a^2 + c^2 = 2b^2$ and $b^2 + d^2 = 2c^2$.
+\end{enumerate}
+\end{theorem}
+
+The proof is completely self-contained in core Lean~4 $\N$: we prove primitive Pythagorean
+parametrization (\code{pythagorean_param}), Fermat's simultaneous $x^4 \pm y^4 = z^2$
+infinite descent (\code{fermat_x4_y4_descent}), Euler's concordant-forms descent
+$\{X^2 + Y^2 = Z^2,\; X^2 + 4Y^2 = W^2\}$ (\code{euler_concordant_1_4_impossible}), and
+the exact coprime four-factor reduction from four squares in arithmetic progression to Euler's
+concordant system~\cite{dickson1920}. Control \code{neg09_three_squares_ap_nonvacuous_1_5_7}
+exhibits $(1^2, 5^2, 7^2)$ ($24 \mid 24$), confirming sharpness at progression length $k = 4$.
+
+\FloatBarrier
+\section{Verification Architecture, Palomar Packaging, and Reproducibility}
+\label{sec:verify}
+
+The repository adheres to a six-layer verification bar:
+\begin{enumerate}
+  \item \textbf{Zero-Mathlib Lean 4.36.0 Kernel:} Pinned \code{lean-toolchain}
+  (\code{leanprover/lean4:v4.36.0}), \code{autoImplicit = false}, \code{warningAsError = true},
+  zero external dependencies, and zero \code{sorry}, \code{admit}, \code{native_decide}, or \code{Float}.
+  \item \textbf{Palomar Comparator Interface:} \code{Challenge.lean} states all 23 crown
+  targets; \code{Solution.lean} discharges all 23 with identical signatures plus 10 pure-kernel
+  non-vacuity and sharpness controls (\code{neg01}--\code{neg10}).
+  \item \textbf{Axiom \& Independent Kernel Replay:} \code{VerifyAxioms.lean} audits all 33
+  exported theorems strictly within \code{[propext, Classical.choice, Quot.sound]}
+  (output committed in \code{audit_artifacts/verify_axioms_output.txt}), and
+  \code{lake env leanchecker --fresh} independently replays both \code{Frontier85} and
+  \code{Solution}.
+  \item \textbf{AST-Audited Zero-Float Oracle \& Tamper Rejection:}
+  \code{scripts/verify_frontier85.py} self-audits its own Python AST for zero \code{float}
+  literals/calls and zero \code{ast.Div} nodes, independently re-verifies all seven pillars,
+  and executes live Lean kernel tamper rejection (\code{--tamper-test}) confirming that both
+  a false theorem ($2+2=5$) and a \code{sorry}-tainted file are rejected.
+  \item \textbf{Reproducibility \& Cryptographic Integrity:} Every source file, frozen PDF,
+  and arXiv tarball is covered by \code{CHECKSUMS.sha256}, verified automatically in Ubuntu
+  GitHub Actions CI alongside full Lean replay.
+  \item \textbf{Archival Preservation \& Timestamping:} Released under plain semantic tag
+  \code{v1.0.0} with dual Apache-2.0 / CC-BY-4.0 licensing, Software Heritage archival
+  ingestion, and DigiCert RFC~3161 cryptographic timestamping in the master research archive.
+\end{enumerate}
+
+\section*{AI Assistance and Authorship Disclosure}
+The research design, mathematical selection, verification bar, and publication accountability
+belong to the author (Alexander Stephen Donahue). Large-language-model coding and proof
+assistants were used during Lean~4 tactic synthesis, Python oracle authoring, and LaTeX
+typesetting; every mathematical claim in this manuscript is independently verified by the
+Lean~4.36.0 kernel, \code{leanchecker --fresh}, and the AST-audited zero-float oracle without
+reliance on unverified model output.
+
+\FloatBarrier
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,19 @@
+name = "erdos-142-kneser-eg-all-tier-frontier"
+version = "1.0.0"
+defaultTargets = ["Frontier85", "Solution", "VerifyAxioms"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "Frontier85"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "VerifyAxioms"
