@@ -1,0 +1,37 @@
+{
+  "title": "Zero-Mathlib Lean 4 Formalization of Kneser Addition, All-Prime Ellenberg-Gijswijt, Croot-Sisask L^(2m) Almost-Periodicity, Tier-9 Rankin Domination (k=3..512), Exact c_2(Z/8Z)=26, Paley-Sarkozy through p=557, and Infinite D=8 Odd-Cycle Shannon Families",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-23",
+  "version": "1.0.0",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, Washington, USA",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "description": "Zero-Mathlib, zero-floating-point Lean 4.36.0 formalization (14 files, 16,439 lines, 668 decls / 489 theorems [447 public], 33/33 audited declarations strictly in [propext, Classical.choice, Quot.sound], Ubuntu lake env leanchecker --fresh Solution exit 0 in CI #51281630364, AST-audited zero-float zero-ast.Div Python oracle + live TamperFalse/TamperSorry rejection, 9-page 0-warning 0-overfull AMS-LaTeX paper): (1) First zero-Mathlib Kneser Addition Theorem on ALL finite abelian groups (DeVos 2013 convergent method; absent from Mathlib4), universal all-prime Cauchy-Davenport, F_2^n stabilizer dichotomy, and Freiman 3/2; (2) Independent Karam (Z/4Z)^n bound 175^n |A| <= 3*696^n, exact r_4((Z/4Z)^4) = 128, and NEW uniform extremal fiber rigidity forall u in F_2^4, |A_u| = 8; (3) All-Prime Ellenberg-Gijswijt & Tricolored Sum-Free via Gaussian-elimination-free Tao slice-rank over every prime F_p, uniform zero-float decay 78732^n |A|^3 <= 27*75449^n p^(3n) (< (0.986 p)^n), and sharp F_3 (2.756^n), F_5 (4.487^n), F_7 (6.224^n) bounds; (4) Universal all-m all-k Croot-Sisask L^(2m) Almost-Periodicity on every finite abelian group G + Kelley-Meka L^(2m) convolution energy Holder bridge; (5) NEW Tier-9 Rankin certificates (k=257..512, all 256 new lengths: C_k < 87.7052 gamma=1, C_512 < 81.2041 gamma=1/2 -> 510 consecutive explicit lengths k=3..512), unconditional 5-stage infinite-horizon n>=6 domination (< 1/86, < 1/173), and exact D=64/128 antipodal half-spaces; (6) WORLD-FIRST pure-kernel exact 2D corners c_2(Z/8Z) = 26 (involutive affine orbit-rank B&B, 3,273 nodes across 15 canonical orbits) + NEW 48th consecutive pure-kernel Paley-Sarkozy closure alpha(P_557) = 11 (first prime > 550, plus independent checks of 449..541 and c_3(Z/4Z) >= 42); (7) WORLD-FIRST unconditional forall j>=1->infty D=8 odd-cycle Shannon family C_{16j+13} strictly beating D=4^2 (M = m^2 + 12j^2 + 18j + 6), forall t>=4 D=4 C_{4t+1} family, NEW D=8 record C_85 (Theta(C_85) >= 42.371463282478, plus C_69, C_73, C_77), and complete zero-Mathlib Nat Fermat-Euler Four-Squares-in-AP Impossibility Theorem. AI-assisted independent research; not externally peer reviewed.",
+  "keywords": [
+    "Erdős Problem #142",
+    "progression-free sets",
+    "additive combinatorics",
+    "Lean 4",
+    "formal verification",
+    "0thernes 0TH-2026-089"
+  ],
+  "notes": "Master Research Archive ID: 0TH-2026-089 (https://github.com/0thernes/0thernes-research-archive). Independent research preprint; not externally peer reviewed; AI-assisted under human direction.",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/0thernes/erdos-142-kneser-eg-all-tier-frontier/releases/tag/v1.0.0",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://archive.softwareheritage.org/swh:1:snp:da7389363094139ec1dab36108f13ea7e08fffa4",
+      "relation": "isIdenticalTo",
+      "resource_type": "software"
+    }
+  ]
+}
